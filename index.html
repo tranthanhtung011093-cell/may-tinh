@@ -3,55 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Máy tính mini</title>
-  <link rel="stylesheet" href="./style.css" />
+  <title>Phép tính cộng</title>
 </head>
 <body>
-  <main class="app">
-    <h1>Máy tính JS</h1>
+  <input id="soA" type="number" placeholder="Số thứ nhất" />
+  <input id="soB" type="number" placeholder="Số thứ hai" />
+  <button id="btnCong" type="button">Cộng</button>
+  <p id="ketQua">Kết quả: 0</p>
 
-    <!-- Màn hình hiển thị biểu thức và kết quả -->
-    <div class="screen">
-      <div id="expr" class="expr">0</div>
-      <div id="result" class="result">0</div>
-    </div>
-
-    <!-- Bàn phím nút bấm -->
-    <div class="keys">
-      <button data-action="clear" class="fn">C</button>
-      <button data-action="back" class="fn">⌫</button>
-      <button data-val="%" class="op">%</button>
-      <button data-val="/" class="op">÷</button>
-
-      <button data-val="7">7</button>
-      <button data-val="8">8</button>
-      <button data-val="9">9</button>
-      <button data-val="*" class="op">×</button>
-
-      <button data-val="4">4</button>
-      <button data-val="5">5</button>
-      <button data-val="6">6</button>
-      <button data-val="-" class="op">−</button>
-
-      <button data-val="1">1</button>
-      <button data-val="2">2</button>
-      <button data-val="3">3</button>
-      <button data-val="+" class="op">+</button>
-
-      <button data-val="0" class="span-2">0</button>
-      <button data-val=".">.</button>
-      <button data-action="eq" class="eq">=</button>
-    </div>
-
-    <section class="history-box">
-      <div class="history-head">
-        <span>Lịch sử gần đây</span>
-        <button id="clearHistory" class="link-btn" type="button">Xóa</button>
-      </div>
-      <ul id="historyList"></ul>
-    </section>
-  </main>
-
-  <script src="./app.js"></script>
+  <script src="./cong.js"></script>
 </body>
 </html>
