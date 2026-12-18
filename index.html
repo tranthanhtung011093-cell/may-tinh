@@ -3,14 +3,114 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Phép tính cộng</title>
+  <title>Phép cộng đơn giản</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 360px;
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 14px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: 1.2rem;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      font-size: 1rem;
+      border: 1px solid #475569;
+      border-radius: 10px;
+      background: #0f172a;
+      color: #f8fafc;
+    }
+
+    .plus {
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: 0;
+      border-radius: 10px;
+      background: #16a34a;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .result {
+      margin-top: 14px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      text-align: right;
+      color: #4ade80;
+    }
+  </style>
 </head>
 <body>
-  <input id="soA" type="number" placeholder="Số thứ nhất" />
-  <input id="soB" type="number" placeholder="Số thứ hai" />
-  <button id="btnCong" type="button">Cộng</button>
-  <p id="ketQua">Kết quả: 0</p>
+  <main class="app">
+    <h1>App phép cộng</h1>
 
-  <script src="./cong.js"></script>
+    <!-- Hai ô nhập số và dấu cộng ở giữa -->
+    <div class="row">
+      <input id="soA" type="number" step="any" placeholder="Số thứ nhất" />
+      <span class="plus">+</span>
+      <input id="soB" type="number" step="any" placeholder="Số thứ hai" />
+    </div>
+
+    <button id="btnCong" type="button">Tính tổng</button>
+
+    <div id="ketQua" class="result">Kết quả: 0</div>
+  </main>
+
+  <script>
+    // Lấy các phần tử HTML theo id
+    const soA = document.getElementById("soA");
+    const soB = document.getElementById("soB");
+    const btnCong = document.getElementById("btnCong");
+    const ketQua = document.getElementById("ketQua");
+
+    // Khi bấm nút, ép kiểu hai ô nhập sang số rồi cộng
+    btnCong.addEventListener("click", () => {
+      const a = Number(soA.value);
+      const b = Number(soB.value);
+
+      if (soA.value === "" || soB.value === "" || Number.isNaN(a) || Number.isNaN(b)) {
+        ketQua.textContent = "Kết quả: Hãy nhập đủ 2 số";
+        return;
+      }
+
+      const tong = a + b;
+      ketQua.textContent = `Kết quả: ${tong}`;
+    });
+  </script>
 </body>
 </html>
